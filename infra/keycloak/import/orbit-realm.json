@@ -441,7 +441,7 @@
       "attributes": {
         "realm_client": "false",
         "client.use.lightweight.access.token.enabled": "true",
-        "post.logout.redirect.uris": "+",
+        "post.logout.redirect.uris": "http://localhost:4200",
         "pkce.code.challenge.method": "S256"
       },
       "authenticationFlowBindingOverrides": {},
