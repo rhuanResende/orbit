@@ -57,7 +57,7 @@ public class AuthController {
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Estado da sessão", content = @Content(schema = @Schema(implementation = AuthSessionResponse.class), examples = {
                     @ExampleObject(name = "Sem sessão", value = "{\"authenticated\":false,\"user\":null}"),
-                    @ExampleObject(name = "Sessão autenticada", value = "{\"authenticated\":true,\"user\":{\"subject\":\"e5a7b8d1-1234-4567-8901-123456789abc\",\"username\":\"usuario\",\"email\":\"usuario@example.com\",\"name\":\"Usuário CashPilot\"}}")
+                    @ExampleObject(name = "Sessão autenticada", value = "{\"authenticated\":true,\"user\":{\"subject\":\"e5a7b8d1-1234-4567-8901-123456789abc\",\"username\":\"usuario\",\"email\":\"usuario@example.com\",\"name\":\"Usuário Orbit\"}}")
             }))
     })
     AuthSessionResponse me(Authentication authentication) {

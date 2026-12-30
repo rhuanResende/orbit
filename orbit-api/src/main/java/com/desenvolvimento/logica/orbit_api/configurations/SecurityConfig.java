@@ -19,7 +19,7 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             ClientRegistrationRepository clientRegistrationRepository,
-            @Value("${cashpilot.security.oidc.frontend-base-url:http://localhost:4200}") String frontendBaseUrl) throws Exception {
+            @Value("${orbit.security.oidc.frontend-base-url:http://localhost:4200}") String frontendBaseUrl) throws Exception {
         DefaultOAuth2AuthorizationRequestResolver authorizationRequestResolver =
                 new DefaultOAuth2AuthorizationRequestResolver(clientRegistrationRepository, "/oauth2/authorization");
         authorizationRequestResolver.setAuthorizationRequestCustomizer(
