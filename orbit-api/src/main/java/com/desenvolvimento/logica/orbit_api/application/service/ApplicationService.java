@@ -1,6 +1,7 @@
 package com.desenvolvimento.logica.orbit_api.application.service;
 
 import com.desenvolvimento.logica.orbit_api.application.dto.ApplicationResponse;
+import com.desenvolvimento.logica.orbit_api.application.model.Application;
 import com.desenvolvimento.logica.orbit_api.application.repository.ApplicationRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -19,10 +20,11 @@ public class ApplicationService {
     }
 
     @Transactional(readOnly = true)
-    public List<ApplicationResponse> findAll() {
+    public List<ApplicationResponse> findAllActives() {
         return repository
                 .findAll(Sort.by("name"))
                 .stream()
+                .filter(Application::isActive)
                 .map(ApplicationResponse::from)
                 .toList();
     }
