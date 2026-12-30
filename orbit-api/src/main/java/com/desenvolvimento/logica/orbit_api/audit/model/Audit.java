@@ -1,6 +1,7 @@
 package com.desenvolvimento.logica.orbit_api.audit.model;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.Immutable;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -10,6 +11,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "audit_log")
+@Immutable
 public class Audit {
 
     @Id

@@ -7,14 +7,16 @@ import java.util.UUID;
 public record ApplicationResponse(
         UUID id,
         String code,
-        String name
+        String name,
+        boolean active
 ) {
 
     public static ApplicationResponse from(Application application) {
         return new ApplicationResponse(
                 application.getId(),
                 application.getCode(),
-                application.getName()
+                application.getName(),
+                application.isActive()
         );
     }
 }
