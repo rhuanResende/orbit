@@ -45,14 +45,14 @@ public class ApplicationService {
     }
 
     public ApplicationResponse create(ApplicationRequest request) {
-        if (repository.existsByCode(request.code().toUpperCase())) {
+        if (repository.existsByCode(request.code())) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "Já existe um sistema com esse código."
             );
         }
         Application application = new Application(
-                request.code().toUpperCase(),
+                request.code(),
                 request.name().strip()
         );
         var saved = repository.save(application);
@@ -69,7 +69,7 @@ public class ApplicationService {
         var application = getOrThrow(id);
         var before = application.getName();
         var after = request.name().strip();
-        if (!before.equalsIgnoreCase(after)) {
+        if (!before.equals(after)) {
             application.setName(after);
             auditService.record(
                     "APPLICATION_UPDATED",

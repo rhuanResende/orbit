@@ -5,20 +5,20 @@ import jakarta.persistence.*;
 import java.util.UUID;
 
 @Entity
-@Table(name = "application")
+@Table()
 public class Application {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(name = "code", unique = true, nullable = false, length = 50)
+    @Column(nullable = false, length = 50)
     private String code;
 
-    @Column(name = "name", nullable = false, length = 100)
+    @Column(nullable = false, length = 100)
     private String name;
 
-    @Column(name = "active", nullable = false)
+    @Column(nullable = false)
     private boolean active = true;
 
     protected Application() {
@@ -33,16 +33,8 @@ public class Application {
         return id;
     }
 
-    public void setId(UUID id) {
-        this.id = id;
-    }
-
     public String getCode() {
         return code;
-    }
-
-    public void setCode(String code) {
-        this.code = code;
     }
 
     public String getName() {
