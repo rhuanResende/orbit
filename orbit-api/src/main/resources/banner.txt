@@ -1,0 +1,14 @@
+${AnsiStyle.NORMAL}${AnsiColor.DEFAULT}${AnsiColor.BRIGHT_YELLOW}
+#######################################
+  Artifact    : @project.artifactId@
+  Versao      : @project.version@
+  Java        : @java.version@
+  Spring Boot : ${spring-boot.version}
+#######################################
+${AnsiColor.DEFAULT}${AnsiColor.BRIGHT_GREEN}
+   ___  ____  ____ ___ _____       _    ____ ___
+  / _ \|  _ \| __ )_ _|_   _|     / \  |  _ \_ _|
+ | | | | |_) |  _ \| |  | |_____ / _ \ | |_) | |
+ | |_| |  _ <| |_) | |  | |_____/ ___ \|  __/| |
+  \___/|_| \_\____/___| |_|    /_/   \_\_|  |___|
+${AnsiColor.DEFAULT}
