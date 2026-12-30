@@ -6,6 +6,8 @@ import com.desenvolvimento.logica.orbit_api.application.dto.ApplicationUpdateReq
 import com.desenvolvimento.logica.orbit_api.application.model.Application;
 import com.desenvolvimento.logica.orbit_api.application.repository.ApplicationRepository;
 import com.desenvolvimento.logica.orbit_api.audit.service.AuditService;
+import com.desenvolvimento.logica.orbit_api.shared.Action;
+import com.desenvolvimento.logica.orbit_api.shared.EntityType;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -57,8 +59,8 @@ public class ApplicationService {
         );
         var saved = repository.save(application);
         auditService.record(
-                "APPLICATION_CREATED",
-                "APPLICATION",
+                Action.APPLICATION_CREATED.name(),
+                EntityType.APPLICATION.name(),
                 saved.getId(),
                 Map.of("code", saved.getCode(), "name", saved.getName())
             );
@@ -72,8 +74,8 @@ public class ApplicationService {
         if (!before.equals(after)) {
             application.setName(after);
             auditService.record(
-                    "APPLICATION_UPDATED",
-                    "APPLICATION",
+                    Action.APPLICATION_UPDATED.name(),
+                    EntityType.APPLICATION.name(),
                     id,
                     Map.of("name", Map.of("before", before, "after", after))
             );
@@ -85,10 +87,10 @@ public class ApplicationService {
         var application = getOrThrow(id);
         if (application.isActive() != active) {
             application.setActive(active);
-            var action = active ? "APPLICATION_ACTIVATED" : "APPLICATION_DEACTIVATED";
+            var action = active ? Action.APPLICATION_ACTIVATED.name() : Action.APPLICATION_DEACTIVATED.name();
             auditService.record(
                     action,
-                    "APPLICATION",
+                    EntityType.APPLICATION.name(),
                     id,
                     Map.of("code", application.getCode())
             );
