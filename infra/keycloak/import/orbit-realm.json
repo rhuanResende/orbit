@@ -147,7 +147,7 @@
       "protocol": "openid-connect",
       "attributes": {
         "realm_client": "false",
-        "post.logout.redirect.uris": "http://localhost:4200"
+        "post.logout.redirect.uris": "+"
       },
       "authenticationFlowBindingOverrides": {},
       "fullScopeAllowed": false,
@@ -349,7 +349,8 @@
         "oauth2.device.authorization.grant.enabled": "false",
         "pkce.code.challenge.method": "S256",
         "backchannel.logout.revoke.offline.tokens": "false",
-        "dpop.bound.access.tokens": "false"
+        "dpop.bound.access.tokens": "false",
+        "post.logout.redirect.uris": "http://localhost:4200"
       },
       "authenticationFlowBindingOverrides": {},
       "fullScopeAllowed": true,
@@ -441,7 +442,7 @@
       "attributes": {
         "realm_client": "false",
         "client.use.lightweight.access.token.enabled": "true",
-        "post.logout.redirect.uris": "http://localhost:4200",
+        "post.logout.redirect.uris": "+",
         "pkce.code.challenge.method": "S256"
       },
       "authenticationFlowBindingOverrides": {},
