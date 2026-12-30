@@ -3,6 +3,7 @@ package com.desenvolvimento.logica.orbit_api.audit.service;
 import com.desenvolvimento.logica.orbit_api.audit.model.Audit;
 import com.desenvolvimento.logica.orbit_api.audit.repository.AuditRepository;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.stereotype.Service;
@@ -23,25 +24,22 @@ public class AuditService {
 
     @Transactional
     public void record(String action, String entityType, Object entityId, Map<String, ?> details) {
+        record(SecurityContextHolder.getContext().getAuthentication(),
+                action, entityType, entityId, details);
+    }
+
+    @Transactional
+    public void record(Authentication authentication, String action, String entityType,
+                       Object entityId, Map<String, ?> details) {
         String subject = null;
         String username = null;
-        var authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication != null && authentication.getPrincipal() instanceof OidcUser user) {
             subject = user.getSubject();
             username = user.getPreferredUsername();
         }
 
-        Audit audit = new Audit(
-                subject,
-                username,
-                action,
-                entityType,
-                entityId == null ? null : entityId.toString(),
-                details,
-                currentIp()
-            );
-
-        repository.save(audit);
+        repository.save(new Audit(subject, username, action, entityType,
+                entityId == null ? null : entityId.toString(), details, currentIp()));
     }
 
     private String currentIp() {
