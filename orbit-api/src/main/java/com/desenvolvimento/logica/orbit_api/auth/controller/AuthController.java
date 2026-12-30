@@ -94,9 +94,7 @@ public class AuthController {
             @ApiResponse(responseCode = "204", description = "Sessão encerrada"),
             @ApiResponse(responseCode = "403", description = "Token CSRF ausente ou inválido")
     })
-    void logoutDocumentation() {
-        // O Spring Security processa /api/auth/logout antes que a requisição chegue ao controller.
-    }
+    void logoutDocumentation() {}
 
     private static String stringClaim(Map<String, Object> claims, String name) {
         Object value = claims.get(name);
