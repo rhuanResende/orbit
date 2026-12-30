@@ -52,6 +52,19 @@ springdoc:
     path: /swagger-ui.html
 
 orbit:
+  admin:
+    username: ${ORBIT_ADMIN_USERNAME:}
+    email: ${ORBIT_ADMIN_EMAIL:}
+    password: ${ORBIT_ADMIN_PASSWORD:}
+    firstname: ${ORBIT_ADMIN_FIRSTNAME:ADMINISTRADOR}
+    lastname: ${ORBIT_ADMIN_LASTNAME:ORBIT}
+
+  keycloak:
+    base-url: ${KEYCLOAK_BASE_URL:http://localhost:8081}
+    realm: ${KEYCLOAK_REALM:orbit}
+    client-id: ${KEYCLOAK_ADMIN_CLIENT_ID:orbit-admin}
+    client-secret: ${KEYCLOAK_ADMIN_CLIENT_SECRET}
+
   security:
     oidc:
       frontend-base-url: ${FRONTEND_BASE_URL:http://localhost:4200}
