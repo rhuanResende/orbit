@@ -1,0 +1,102 @@
+/* Tema SNA - tela de login (keycloak.v2) */
+
+:root {
+    --sna-fundo: #0b0f19;
+    --sna-cartao: #161c2a;
+    --sna-campo: #0e131f;
+    --sna-borda: #2b3448;
+    --sna-texto: #eef2f8;
+    --sna-destaque: #51d6a9;
+}
+
+html.login-pf, .login-pf body {
+    background: var(--sna-fundo) !important;
+    color: var(--sna-texto);
+}
+
+/* Uma coluna centralizada: logo em cima, cartão embaixo */
+.pf-v5-c-login__container {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: 420px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 24px 16px;
+    box-sizing: border-box;
+}
+
+#kc-header { margin: 0 0 24px; padding: 0; }
+
+#kc-header-wrapper {
+    width: 100%;
+    height: 96px;
+    padding: 0;
+    font-size: 0; /* esconde o nome do realm */
+    background: url("../img/logo.svg") no-repeat center / contain;
+}
+
+.pf-v5-c-login__main {
+    width: 100%;
+    margin: 0;
+    background: var(--sna-cartao);
+    border: 1px solid var(--sna-borda);
+    border-radius: 16px;
+}
+
+.pf-v5-c-login__main-header {
+    border: 0;
+    padding-top: 32px;
+    row-gap: 12px;
+    grid-template-columns: 1fr auto;
+}
+
+#kc-page-title { color: var(--sna-texto); font-size: 1.4rem; }
+
+.pf-v5-c-form__label-text { color: var(--sna-texto); }
+
+/* Campos e seletor de idioma */
+.pf-v5-c-form-control {
+    background: var(--sna-campo);
+    border: 1px solid var(--sna-borda);
+    border-radius: 8px;
+    color: var(--sna-texto);
+}
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after { border: 0 !important; }
+
+.pf-v5-c-form-control > input,
+.pf-v5-c-form-control > select {
+    background-color: transparent;
+    color: var(--sna-texto);
+}
+.pf-v5-c-form-control > select option { background: var(--sna-campo); }
+.pf-v5-c-form-control__utilities { color: var(--sna-texto); }
+
+.pf-v5-c-form-control:focus-within {
+    border-color: var(--sna-destaque);
+    box-shadow: 0 0 0 2px rgba(81, 214, 169, .35);
+}
+
+/* Botão de mostrar a senha */
+.pf-v5-c-button.pf-m-control {
+    background: var(--sna-campo);
+    border: 1px solid var(--sna-borda);
+    border-radius: 8px;
+    color: var(--sna-texto);
+    margin-left: 6px;
+}
+.pf-v5-c-button.pf-m-control::after { border: 0; }
+
+.pf-v5-c-button.pf-m-primary {
+    background: var(--sna-destaque);
+    color: var(--sna-fundo);
+    border-radius: 8px;
+    font-weight: 700;
+    padding-block: 12px;
+}
+.pf-v5-c-button.pf-m-primary:hover { filter: brightness(1.08); }
+.pf-v5-c-button:focus-visible { outline: 2px solid var(--sna-texto); outline-offset: 2px; }
+
+.pf-v5-c-login__main a { color: var(--sna-destaque); }

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">ORBIT — Sistema</title>
+  <desc id="desc">Logotipo tecnológico ORBIT com símbolo orbital em verde menta e tipografia clara sobre fundo transparente.</desc>
+  <defs>
+    <linearGradient id="mint" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#219b83"/>
+      <stop offset="0.55" stop-color="#51d6a9"/>
+      <stop offset="1" stop-color="#8af0cb"/>
+    </linearGradient>
+    <linearGradient id="orbitStroke" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#168c7c"/>
+      <stop offset="0.55" stop-color="#51d6a9"/>
+      <stop offset="1" stop-color="#75e9c1"/>
+    </linearGradient>
+  </defs>
+  <!-- Orbital O symbol -->
+  <circle cx="176" cy="180" r="91" fill="none" stroke="#eef2f8" stroke-width="29"/>
+  <ellipse cx="176" cy="180" rx="160" ry="67" transform="rotate(-31 176 180)" fill="none" stroke="url(#orbitStroke)" stroke-width="18" stroke-linecap="round" stroke-dasharray="865 145"/>
+  <circle cx="278" cy="68" r="17" fill="url(#mint)"/>
+  <text x="390" y="238" fill="#eef2f8" font-family="Inter, Montserrat, Arial, sans-serif" font-size="174" font-weight="750" letter-spacing="8">ORBIT</text>
+</svg>
